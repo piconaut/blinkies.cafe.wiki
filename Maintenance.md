@@ -1,7 +1,7 @@
-# How to manually install/renew TLS certs using Cerbot
+# Manually install/renew TLS certs using Certbot
 
 Assumptions:
-* TLS certs are being stored on the prod Debian server and mounted to the docker container at runtime.
+* TLS certs are being stored on the prod Debian server and mounted to a Docker container at runtime.
 * `certbot` is already installed on the prod server. If not, see the [Certbot instructions](https://certbot.eff.org/instructions?ws=other&os=debianbuster).
 
 1. On the prod server, in bash: `sudo certbot certonly --manual`.
@@ -45,7 +45,7 @@ Assumptions:
     ```
     Save `routes.js`.
 
-3. In local shell, build & push the docker image using `./blt.sh --build --push`.
+3. In local shell, build & push the Docker image using `./blt.sh --build --push`.
 
 4. On the prod server, open a new shell using `./blt.sh --pull --run`.
 
@@ -71,10 +71,14 @@ Assumptions:
 
 9. Delete the new routes from `routes.js`.
 
-10. In local shell, build & push docker image again using `./blt.sh --build --push`.
+10. In local shell, build & push Docker image again using `./blt.sh --build --push`.
 
-    In prod shell, pull & run docker image again using `./blt.sh --pull --run`.
+    In prod shell, pull & run Docker image again using `./blt.sh --pull --run`.
 
 11. Verify that the new certificate is being used.
 
     Schedule next certificate renewal 1 month before expiry date.
+
+Notes:
+* I am thinking it is probably better to run certbot & get certs on my local development machine rather than the prod server. This would help avoid clutter on the prod server, and simplify the renewal process a bit.
+* This process is in need of automation. I should set up a test server to experiment. See [Cerbot instructions](https://certbot.eff.org/instructions?ws=other&os=debianbuster).
