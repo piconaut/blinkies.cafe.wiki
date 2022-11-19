@@ -1,4 +1,4 @@
-How to care for [blinkies.cafe](https://blinkies.cafe)
+How to care for [blinkies.cafe](https://blinkies.cafe) <3
 
 ## TLS Certificates
 * [Manually install or renew TLS certs using Certbot](./Manually-install-or-renew-TLS-certs-using-Certbot)
