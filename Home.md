@@ -1,1 +1,2 @@
-Welcome to the blinkies.cafe wiki!
+## Table of Contents
+* [Maintenance](./Maintenance)
