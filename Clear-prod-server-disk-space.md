@@ -14,11 +14,11 @@ LANG=C snap list --all | awk '/disabled/{print $1, $3}' |
 Note -- `snapd` is only used for `certbot`. I think it should be moved to dev machine to avoid clutter on prod. See: [Manually install or renew TLS certs using Certbot](Manually-install-or-renew-TLS-certs-using-Certbot)
 
 ## Remove old apt packages
-`sudo apt autoremove` removes old apt packages.
+* `sudo apt autoremove` removes old apt packages.
 
 ## Manage system logs
-System logs are in `/var/log`. The `systemd` journals in `/var/log/journal` can get pretty big.
-To retain only the most recent 100 MB of data, use `sudo journalctl --vacuum-size=100M`.
+* System logs are in `/var/log`. The `systemd` journals in `/var/log/journal` can get pretty big.
+* To retain only the most recent 100 MB of data, use `sudo journalctl --vacuum-size=100M`.
 
 ## Clear app logs
 * [Download logs from prod server & clear space](./Download-logs-from-prod-server-&-clear-space)
