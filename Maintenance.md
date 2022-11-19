@@ -58,7 +58,7 @@ Assumptions:
 7. After `certbot` confirms the second data/URL pair, it will send a new certificate. Look in `/etc/letsencrypt/archive`.
 
 8. Update the code to use the new certs:
-    * In the blinkies.cafe code, update `server.js` to use the new `privkey*.pem` and `fullchain*.pem` filenames.
+    * In the blinkies.cafe code, update `server.js` to use the new `privkey*.pem` and `fullchain*.pem` filenames if needed.
 
         ```js
         const options = global.prod ? {
@@ -67,7 +67,7 @@ Assumptions:
         } : {};
         ```
 
-    * On the prod server, update the `blt.sh` script so that the `--run` command mounts the correct cert directory (e.g. `/etc/letsencrypt/archive/www.blinkies.cafe` vs. `/etc/letsencrypt/archive/blinkies.cafe-0001`)
+    * On the prod server, update the `blt.sh` script so that the `--run` command mounts the correct cert directory (e.g. `/etc/letsencrypt/archive/www.blinkies.cafe` vs. `/etc/letsencrypt/archive/blinkies.cafe-0001`) if needed.
 
 9. Delete the new routes from `routes.js`.
 
