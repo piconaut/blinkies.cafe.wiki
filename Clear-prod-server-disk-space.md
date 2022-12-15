@@ -18,7 +18,11 @@ Note -- `snapd` is only used for `certbot`. I think it should be moved to dev ma
 
 ## Manage system logs
 * System logs are in `/var/log`. The `systemd` journals in `/var/log/journal` can get pretty big.
-* To retain only the most recent 100 MB of data, use `sudo journalctl --vacuum-size=100M`.
+* To check the total journalctl disk usage: `sudo journalctl --disk-usage`
+* To vacuum all but the most recent 50 MB of data: `sudo journalctl --vacuum-size=50M`.
+* To limit the journal to 50 MB of disk space:
+    1. Edit `/etc/systemd/journald.conf` to add `SystemMaxUse=50M`
+    2. Restart the service: `sudo systemctl restart systemd-journald.service`
 
 ## Clear app logs
 * [Download logs from prod server & clear space](./Download-logs-from-prod-server-&-clear-space)
