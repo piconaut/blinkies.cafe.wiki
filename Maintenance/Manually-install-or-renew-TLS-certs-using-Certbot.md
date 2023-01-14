@@ -8,14 +8,14 @@
 
 ## Instructions
 
-1. On the prod server, in bash: `sudo certbot certonly --manual`.
+1. On local workstation, in bash: `sudo certbot certonly --manual`.
 
     When prompted for domain names, enter `blinkies.cafe,www.blinkies.cafe`
 
     Certbot will respond with a data string and a URL to put it at, like this:
 
     ```
-    amy@blinken:~$ sudo certbot certonly --manual
+    amy@local:~$ sudo certbot certonly --manual
     [sudo] password for amy: 
     Saving debug log to /var/log/letsencrypt/letsencrypt.log
     Please enter the domain name(s) you would like on your certificate (comma and/or
@@ -55,30 +55,18 @@
 
     Test the URL to confirm it has the correct data.
 
-5. In the prod shell running `certbot`, press `Enter`.
+5. In the local shell running `certbot`, press `Enter`.
 
 6. `certbot` will respond with a second data/URL pair. Repeat steps 2-5. Make a new route; do not overwrite the first one.
 
-7. After `certbot` confirms the second data/URL pair, it will send a new certificate. Look in `/etc/letsencrypt/archive`.
+7. After `certbot` confirms the second data/URL pair, it will send a new certificate. On local workstation, copy `fullchain.pem` and `privkey.pem` from `/etc/letsencrypt/live/blinkies.cafe/` to the `app/certs/` directory.
 
-8. Update the code to use the new certs:
-    * In the blinkies.cafe code, update `server.js` to use the new `privkey*.pem` and `fullchain*.pem` filenames if needed.
+8. Delete the new routes from `routes.js`.
 
-        ```js
-        const options = global.prod ? {
-          key: fs.readFileSync('certs/privkey1.pem'),
-          cert: fs.readFileSync('certs/fullchain1.pem')
-        } : {};
-        ```
-
-    * On the prod server, update the `blt.sh` script so that the `--run` command mounts the correct cert directory (e.g. `/etc/letsencrypt/archive/www.blinkies.cafe` vs. `/etc/letsencrypt/archive/blinkies.cafe-0001`) if needed.
-
-9. Delete the new routes from `routes.js`.
-
-10. In local shell, build & push Docker image again using `./blt.sh --build --push`.
+9. In local shell, build & push Docker image again using `./blt.sh --build --push`.
 
     In prod shell, pull & run Docker image again using `./blt.sh --pull --run`.
 
-11. Verify that the new certificate is being used.
+10. Verify that the new certificate is being used.
 
     Schedule next certificate renewal 1 month before expiry date.
