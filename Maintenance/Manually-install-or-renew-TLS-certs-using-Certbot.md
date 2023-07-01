@@ -1,9 +1,5 @@
-## Assumptions
-* TLS certs are being stored on the prod Debian server and mounted to a Docker container at runtime.
-* `certbot` is already installed on the prod server. If not, see the [Certbot instructions](https://certbot.eff.org/instructions?ws=other&os=debianbuster).
-
 ## Notes
-* I am thinking it is probably better to run certbot & get certs on my local development machine rather than the prod server. This would help [avoid clutter on the prod server](./Clear-prod-server-disk-space), and simplify the renewal process a bit.
+* Certbot runs & gets certs on the local development machine. Then, they are copied to the `certs/` directory, which is private via `.gitignore`. The certs are then included when building the docker image. This helps [avoid clutter on the prod server](./Clear-prod-server-disk-space), and simplifies the renewal process.
 * This process is in need of automation. I should set up a test server to experiment. See [Cerbot instructions](https://certbot.eff.org/instructions?ws=other&os=debianbuster).
 
 ## Instructions
