@@ -1,3 +1,7 @@
+## docker containers prune ?
+
+/var/lib/docker is big :(
+
 ## Remove old versions of snap packages
 The following script ([source](https://superuser.com/questions/1310825/how-to-remove-old-version-of-installed-snaps/1330590#1330590)) deletes old snaps. It is on the prod server at `~/snaprune.sh`.
 ```bash
