@@ -1,4 +1,4 @@
-## docker containers prune ?
+## docker container prune ?
 
 /var/lib/docker is big :(
 
